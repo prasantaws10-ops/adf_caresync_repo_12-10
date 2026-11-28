@@ -1,0 +1,10 @@
+{
+	"name": "LS_AzureDataLakeStorage28_11",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobFS",
+		"typeProperties": {
+			"url": "https://caresyncproject31.dfs.core.windows.net/"
+		}
+	}
+}
