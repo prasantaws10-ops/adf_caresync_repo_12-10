@@ -1,0 +1,24 @@
+{
+	"name": "LS_AzureSqlDatabase_28_11",
+	"properties": {
+		"description": "Metadata table",
+		"annotations": [],
+		"type": "AzureSqlDatabase",
+		"typeProperties": {
+			"server": "caresync-metaserver-28-11.database.windows.net",
+			"database": "SQLSERVER_DB_caresync-metadata-28_11",
+			"encrypt": "mandatory",
+			"trustServerCertificate": false,
+			"authenticationType": "SQL",
+			"userName": "caresync",
+			"password": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "LS_AzureKeyVault_28_11",
+					"type": "LinkedServiceReference"
+				},
+				"secretName": "sqlserverpw-28-11"
+			}
+		}
+	}
+}
