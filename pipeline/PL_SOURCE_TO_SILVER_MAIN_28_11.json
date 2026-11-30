@@ -3,12 +3,12 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "Read source table list",
+				"name": "Read_source_metadata_table_list",
 				"type": "Lookup",
 				"dependsOn": [],
 				"policy": {
 					"timeout": "0.12:00:00",
-					"retry": 0,
+					"retry": 2,
 					"retryIntervalInSeconds": 30,
 					"secureOutput": false,
 					"secureInput": false
@@ -25,7 +25,7 @@
 						"partitionOption": "None"
 					},
 					"dataset": {
-						"referenceName": "DS_AzureSqlTable_28_11",
+						"referenceName": "DS_SQL_METADATA_DB_TABLE_28_11",
 						"type": "DatasetReference"
 					}
 				}

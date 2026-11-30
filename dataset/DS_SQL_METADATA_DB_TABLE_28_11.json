@@ -1,5 +1,5 @@
 {
-	"name": "DS_AzureSqlTable_28_11",
+	"name": "DS_SQL_METADATA_DB_TABLE_28_11",
 	"properties": {
 		"linkedServiceName": {
 			"referenceName": "LS_AzureSqlDatabase_28_11",
