@@ -122,7 +122,7 @@
 				]
 			},
 			{
-				"name": "Landing_to_bronze",
+				"name": "Landing_to_bronze_28_11",
 				"type": "DatabricksNotebook",
 				"dependsOn": [
 					{
@@ -139,7 +139,65 @@
 					"secureOutput": false,
 					"secureInput": false
 				},
-				"userProperties": []
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/caresync-repo-28-11/caresync_adb_repo_28_11/Landing_to_Bronze_28_11",
+					"baseParameters": {
+						"Source System": {
+							"value": "@activity('read table details').output.firstRow.source_system",
+							"type": "Expression"
+						},
+						"Table Name": {
+							"value": "@activity('read table details').output.firstRow.bronze_table_name\r\n",
+							"type": "Expression"
+						},
+						"Landing Timestamp": {
+							"value": "@variables('start_time')",
+							"type": "Expression"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "Caresync_AzureDatabricks_28_11",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "Bronze_to_Silver_28_11",
+				"type": "DatabricksNotebook",
+				"dependsOn": [
+					{
+						"activity": "Landing_to_bronze_28_11",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/caresync-repo-28-11/caresync_adb_repo_28_11/Bonze_to_silver_28_11",
+					"baseParameters": {
+						"Table Name": {
+							"value": "@activity('read table details').output.firstRow.silver_table_name\n",
+							"type": "Expression"
+						},
+						"Landing Timestamp": {
+							"value": "@variables('start_time')",
+							"type": "Expression"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "Caresync_AzureDatabricks_28_11",
+					"type": "LinkedServiceReference"
+				}
 			}
 		],
 		"parameters": {
