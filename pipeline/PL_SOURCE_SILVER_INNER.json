@@ -25,7 +25,7 @@
 						"partitionOption": "None"
 					},
 					"dataset": {
-						"referenceName": "AzureSqlTable",
+						"referenceName": "DS_SQL_METADATA_DB_TABLE_28_11",
 						"type": "DatasetReference"
 					},
 					"firstRowOnly": true
