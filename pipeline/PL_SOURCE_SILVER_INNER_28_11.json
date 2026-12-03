@@ -109,12 +109,12 @@
 				],
 				"outputs": [
 					{
-						"referenceName": "DS_ADLS_Parquet",
+						"referenceName": "DS_CARESYNC_ADLS_PARQUET",
 						"type": "DatasetReference",
 						"parameters": {
 							"container": "landing",
 							"folder": {
-								"value": "@concat(\n    activity('read table details').output.firstRow.source_system,\n    '/',\n    activity('read table details').output.firstRow.source_table_name,\n    '/',\n    variables('start_time')\n)",
+								"value": "@concat(\n    activity('read table details').output.firstRow.source_system,\n    '/',\n    activity('read table details').output.firstRow.source_table_name,\n    '/',\n    variables('start_time')\n)\n",
 								"type": "Expression"
 							}
 						}
@@ -143,16 +143,16 @@
 				"typeProperties": {
 					"notebookPath": "/caresync-repo-28-11/caresync_adb_repo_28_11/Landing_to_Bronze_28_11",
 					"baseParameters": {
+						"Landing Timestamp": {
+							"value": "@variables('start_time')",
+							"type": "Expression"
+						},
 						"Source System": {
 							"value": "@activity('read table details').output.firstRow.source_system",
 							"type": "Expression"
 						},
 						"Table Name": {
-							"value": "@activity('read table details').output.firstRow.bronze_table_name\r\n",
-							"type": "Expression"
-						},
-						"Landing Timestamp": {
-							"value": "@variables('start_time')",
+							"value": "@activity('read table details').output.firstRow.bronze_table_name",
 							"type": "Expression"
 						}
 					}
