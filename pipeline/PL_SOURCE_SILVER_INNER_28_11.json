@@ -103,7 +103,7 @@
 				},
 				"inputs": [
 					{
-						"referenceName": "DS_PostgreSqlTable",
+						"referenceName": "DS_PostgreSqlTable_11_29",
 						"type": "DatasetReference"
 					}
 				],
