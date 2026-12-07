@@ -143,15 +143,15 @@
 				"typeProperties": {
 					"notebookPath": "/caresync-repo-28-11/caresync_adb_repo_28_11/Landing_to_Bronze_28_11",
 					"baseParameters": {
-						"Landing Timestamp": {
+						"landing_timestamp": {
 							"value": "@variables('start_time')",
 							"type": "Expression"
 						},
-						"Source System": {
+						"source_system": {
 							"value": "@activity('read table details').output.firstRow.source_system",
 							"type": "Expression"
 						},
-						"Table Name": {
+						"table_name": {
 							"value": "@activity('read table details').output.firstRow.bronze_table_name",
 							"type": "Expression"
 						}
