@@ -184,11 +184,11 @@
 				"typeProperties": {
 					"notebookPath": "/caresync-repo-28-11/caresync_adb_repo_28_11/Bonze_to_silver_28_11",
 					"baseParameters": {
-						"Table Name": {
+						"table_name": {
 							"value": "@activity('read table details').output.firstRow.silver_table_name\n",
 							"type": "Expression"
 						},
-						"Landing Timestamp": {
+						"landing_timestamp": {
 							"value": "@variables('start_time')",
 							"type": "Expression"
 						}
