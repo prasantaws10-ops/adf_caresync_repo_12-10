@@ -198,12 +198,52 @@
 					"referenceName": "Caresync_AzureDatabricks_28_11",
 					"type": "LinkedServiceReference"
 				}
+			},
+			{
+				"name": "audit_updated-success-status",
+				"type": "Script",
+				"dependsOn": [
+					{
+						"activity": "Bronze_to_Silver_28_11",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "LS_AzureSqlDatabase_28_11",
+					"type": "LinkedServiceReference"
+				},
+				"typeProperties": {
+					"scripts": [
+						{
+							"type": "Query",
+							"text": {
+								"value": "update ctrl.audit_log\nset status='SUCCESS', END_TIME=SYSUTCDATETIME(),RECORDS_WRITTEN=50\nWHERE adf_run_id ='@{pipeline().parameters.adf_run_id}' and  table_id=@{pipeline().parameters.table_id}",
+								"type": "Expression"
+							}
+						}
+					],
+					"scriptBlockExecutionTimeout": "02:00:00"
+				}
 			}
 		],
 		"parameters": {
 			"table_id": {
 				"type": "string",
 				"defaultValue": "1"
+			},
+			"adf_run_id": {
+				"type": "string",
+				"defaultValue": "a1"
 			}
 		},
 		"variables": {
