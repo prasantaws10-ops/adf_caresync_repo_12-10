@@ -251,7 +251,33 @@
 					"expression": {
 						"value": "@not(equals(activity('read table details').output.firstRow.load_type,'FULL'))",
 						"type": "Expression"
-					}
+					},
+					"ifTrueActivities": [
+						{
+							"name": "Read_watermark_table",
+							"type": "Lookup",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "AzureSqlSource",
+									"queryTimeout": "02:00:00",
+									"partitionOption": "None"
+								},
+								"dataset": {
+									"referenceName": "DS_SQL_METADATA_DB_TABLE_28_11",
+									"type": "DatasetReference"
+								}
+							}
+						}
+					]
 				}
 			}
 		],
