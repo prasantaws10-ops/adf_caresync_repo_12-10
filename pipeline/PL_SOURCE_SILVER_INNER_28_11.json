@@ -71,7 +71,7 @@
 					"source": {
 						"type": "PostgreSqlV2Source",
 						"query": {
-							"value": "SELECT * FROM PUBLIC.@{activity('read table details').output.firstRow.source_table_name}",
+							"value": "SELECT * FROM PUBLIC.@{activity('read table details').output.firstRow.source_table_name}\r\n@{\r\n    if(equals(activity('read table details').output.firstRow.load_type,'FULL')\r\n        ,'',\r\n        concat(\r\n        'where updated_at>','''',variables('watermark_value'),''''\r\n        )\r\n    )\r\n}\r\n",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00"
@@ -282,14 +282,28 @@
 							}
 						},
 						{
-							"name": "Set variable1",
+							"name": "watermark_value",
 							"type": "SetVariable",
-							"dependsOn": [],
+							"dependsOn": [
+								{
+									"activity": "Read_watermark_table",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
 							"policy": {
 								"secureOutput": false,
 								"secureInput": false
 							},
-							"userProperties": []
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "watermark_value",
+								"value": {
+									"value": "@activity('Read_watermark_table').output.firstRow.watermark_value",
+									"type": "Expression"
+								}
+							}
 						}
 					]
 				}
@@ -307,6 +321,9 @@
 		},
 		"variables": {
 			"start_time": {
+				"type": "String"
+			},
+			"watermark_value": {
 				"type": "String"
 			}
 		},
