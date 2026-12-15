@@ -229,7 +229,7 @@
 						{
 							"type": "Query",
 							"text": {
-								"value": "update ctrl.audit_log\nset status='SUCCESS', end_time=SYSUTCDATETIME(),\nrecords_written=@{activity('Bronze_to_Silver_28_11').output.runOutput}\nwhere adf_run_id ='@{pipeline().parameters.adf_run_id}' and  table_id=@{pipeline().parameters.table_id}",
+								"value": "@concat(\n'UPDATE ctrl.audit_log\nSET status = ''SUCCESS'',\n    end_time = SYSUTCDATETIME(),\n    records_written = ',\nstring(activity('Bronze_to_Silver_28_11').output.rowsCopied),\n'\nWHERE adf_run_id = ''',\npipeline().parameters.adf_run_id,\n'''\nAND table_id = ',\nstring(pipeline().parameters.table_id)\n)",
 								"type": "Expression"
 							}
 						}
