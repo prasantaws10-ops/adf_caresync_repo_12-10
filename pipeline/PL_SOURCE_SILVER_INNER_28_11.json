@@ -312,6 +312,10 @@
 				],
 				"userProperties": [],
 				"typeProperties": {
+					"on": {
+						"value": "@activity('read table details').output.firstRow.source_system",
+						"type": "Expression"
+					},
 					"cases": [
 						{
 							"value": "neon_postgres",
