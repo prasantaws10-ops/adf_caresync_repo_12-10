@@ -53,7 +53,7 @@
 				"type": "DatabricksNotebook",
 				"dependsOn": [
 					{
-						"activity": "Switch_postgresql_adls",
+						"activity": "Switch_source_sytem_table_config",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -300,7 +300,7 @@
 				}
 			},
 			{
-				"name": "Switch_postgresql_adls",
+				"name": "Switch_source_sytem_table_config",
 				"type": "Switch",
 				"dependsOn": [
 					{
@@ -439,6 +439,10 @@
 											"referenceName": "DS_CARESYNC_SOURCE_CSV_BINARY_28_11",
 											"type": "DatasetReference",
 											"parameters": {
+												"folder": {
+													"value": "@concat(\n    activity('read table details').output.firstRow.source_system,\n    '/',\n    activity('read table details').output.firstRow.source_table_name,\n    '/',\n    variables('start_time')\n)",
+													"type": "Expression"
+												},
 												"container": "landing"
 											}
 										}
