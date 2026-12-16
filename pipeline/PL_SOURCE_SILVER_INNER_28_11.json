@@ -51,14 +51,7 @@
 			{
 				"name": "source to landing ingestion",
 				"type": "Copy",
-				"dependsOn": [
-					{
-						"activity": "Check_load_type",
-						"dependencyConditions": [
-							"Succeeded"
-						]
-					}
-				],
+				"dependsOn": [],
 				"policy": {
 					"timeout": "0.12:00:00",
 					"retry": 2,
@@ -126,7 +119,7 @@
 						]
 					},
 					{
-						"activity": "Switch1",
+						"activity": "Switch_postgresql_adls",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -373,7 +366,7 @@
 				}
 			},
 			{
-				"name": "Switch1",
+				"name": "Switch_postgresql_adls",
 				"type": "Switch",
 				"dependsOn": [
 					{
@@ -385,7 +378,14 @@
 				],
 				"userProperties": [],
 				"typeProperties": {
-					"cases": []
+					"cases": [
+						{
+							"value": "neon_postgres"
+						},
+						{
+							"value": "adls_csv"
+						}
+					]
 				}
 			}
 		],
