@@ -402,10 +402,21 @@
 											"type": "BinarySource",
 											"storeSettings": {
 												"type": "AzureBlobFSReadSettings",
-												"recursive": true
+												"recursive": false,
+												"modifiedDatetimeStart": {
+													"value": "@variables('watermark_value')",
+													"type": "Expression"
+												},
+												"deleteFilesAfterCompletion": false
 											},
 											"formatSettings": {
 												"type": "BinaryReadSettings"
+											}
+										},
+										"sink": {
+											"type": "BinarySink",
+											"storeSettings": {
+												"type": "AzureBlobFSWriteSettings"
 											}
 										},
 										"enableStaging": false
@@ -418,7 +429,17 @@
 												"folder": {
 													"value": "@activity('read table details').output.firstRow.source_path",
 													"type": "Expression"
-												}
+												},
+												"container": "caresync_source"
+											}
+										}
+									],
+									"outputs": [
+										{
+											"referenceName": "DS_CARESYNC_SOURCE_CSV_BINARY_28_11",
+											"type": "DatasetReference",
+											"parameters": {
+												"container": "landing"
 											}
 										}
 									]
