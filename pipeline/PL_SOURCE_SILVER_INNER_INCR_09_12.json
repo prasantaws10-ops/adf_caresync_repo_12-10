@@ -118,7 +118,7 @@
 								"type": "Expression"
 							},
 							"filename": {
-								"value": "@concat(activity('read table details').output.firstRow.source_table_name,\n'_',\nformatDateTime(utcNow(), 'yyyyMMdd_HHmmss'), '.parquet')\n)",
+								"value": "@concat(activity('read table details').output.firstRow.source_table_name, '_', formatDateTime(utcNow(), 'yyyyMMdd_HHmmss'), '.parquet')\n",
 								"type": "Expression"
 							}
 						}
