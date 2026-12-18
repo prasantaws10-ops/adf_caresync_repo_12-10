@@ -2,7 +2,7 @@
 	"name": "adf-caresync-prasant",
 	"properties": {
 		"globalParameters": {
-			"environment": {
+			"environments": {
 				"type": "string",
 				"value": "dev"
 			}
