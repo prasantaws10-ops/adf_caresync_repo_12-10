@@ -1,0 +1,26 @@
+{
+	"name": "Binary1",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_realtime_scenarios",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"deletefile": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": {
+					"value": "@dataset().deletefile",
+					"type": "Expression"
+				},
+				"container": "testing"
+			}
+		}
+	}
+}
