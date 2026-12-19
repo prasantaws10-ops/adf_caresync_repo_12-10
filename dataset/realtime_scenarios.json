@@ -1,0 +1,24 @@
+{
+	"name": "realtime_scenarios",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_realtime_scenarios",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "item_info.csv",
+				"folderPath": "source",
+				"container": "azure-realtime"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	}
+}
