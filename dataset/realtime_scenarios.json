@@ -18,7 +18,6 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobStorageLocation",
-				"fileName": "item_info.csv",
 				"folderPath": {
 					"value": "@dataset().folder",
 					"type": "Expression"
