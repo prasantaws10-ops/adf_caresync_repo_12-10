@@ -9,15 +9,36 @@
 						"referenceName": "realtime_scenarios",
 						"type": "DatasetReference"
 					},
-					"name": "source1"
+					"name": "sourcesinglerow"
 				}
 			],
 			"sinks": [],
-			"transformations": [],
+			"transformations": [
+				{
+					"name": "derivedColumn1"
+				},
+				{
+					"name": "flatten1"
+				}
+			],
 			"scriptLines": [
-				"source(allowSchemaDrift: true,",
+				"source(output(",
+				"          ItemId as short,",
+				"          ItemName as string,",
+				"          VarnName as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
-				"     ignoreNoFilesFound: false) ~> source1"
+				"     ignoreNoFilesFound: false) ~> sourcesinglerow",
+				"sourcesinglerow derive(VarnName = split(VarnName, '|')) ~> derivedColumn1",
+				"derivedColumn1 foldDown(unroll(VarnName, VarnName),",
+				"     mapColumn(",
+				"          ItemId,",
+				"          ItemName,",
+				"          VarnName",
+				"     ),",
+				"     skipDuplicateMapInputs: false,",
+				"     skipDuplicateMapOutputs: false) ~> flatten1"
 			]
 		}
 	}
