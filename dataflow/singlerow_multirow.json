@@ -58,7 +58,8 @@
 				"     columnNamesAsHeader: true,",
 				"     partitionFileNames:['item_info_19_12.csv'],",
 				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true) ~> sink1"
+				"     skipDuplicateMapOutputs: true,",
+				"     partitionBy('hash', 1)) ~> sink1"
 			]
 		}
 	}
