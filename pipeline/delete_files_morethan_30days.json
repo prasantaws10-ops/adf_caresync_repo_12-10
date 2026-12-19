@@ -106,7 +106,7 @@
 							"userProperties": [],
 							"typeProperties": {
 								"expression": {
-									"value": "@less(activity('Get Metadata2').output.lastModified,\nformatDateTime(adddays(utcNow(),-30),'yyyy-MM-ddThh:mm:ssZ'))\n\n",
+									"value": "@less(activity('Get Metadata2').output.lastModified,\nformatDateTime(adddays(utcNow(),-0),'yyyy-MM-ddThh:mm:ssZ'))\n\n",
 									"type": "Expression"
 								},
 								"ifTrueActivities": [
