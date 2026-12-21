@@ -50,8 +50,15 @@
 						"referenceName": "DS_CARESYNC_ADLS_PARQUET",
 						"type": "DatasetReference",
 						"parameters": {
-							"container": "landing",
-							"folder": "test1"
+							"container": "@string('')",
+							"folder": {
+								"value": "@string('')",
+								"type": "Expression"
+							},
+							"filename": {
+								"value": "@string('')",
+								"type": "Expression"
+							}
 						}
 					}
 				]
