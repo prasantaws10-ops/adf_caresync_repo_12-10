@@ -46,7 +46,6 @@
 						"referenceName": "DS_AFTERLOADARCHIVEFILES",
 						"type": "DatasetReference",
 						"parameters": {
-							"container": "azure-realtime",
 							"filename": {
 								"value": "@pipeline().parameters.filename",
 								"type": "Expression"
@@ -111,7 +110,6 @@
 						"referenceName": "DS_AFTERLOADARCHIVEFILES",
 						"type": "DatasetReference",
 						"parameters": {
-							"container": "azure-realtime",
 							"filename": {
 								"value": "@pipeline().parameters.filename",
 								"type": "Expression"
@@ -154,14 +152,7 @@
 				"typeProperties": {
 					"dataset": {
 						"referenceName": "DS_AFTERLOADARCHIVEFILES",
-						"type": "DatasetReference",
-						"parameters": {
-							"container": "azure-realtime",
-							"filename": {
-								"value": "@activity('Copy data1').output.filename",
-								"type": "Expression"
-							}
-						}
+						"type": "DatasetReference"
 					},
 					"enableLogging": false,
 					"storeSettings": {
@@ -175,10 +166,11 @@
 		"parameters": {
 			"container": {
 				"type": "string",
-				"defaultValue": "testing"
+				"defaultValue": "azure-realtime"
 			},
 			"filename": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "employee_info.csv"
 			}
 		},
 		"annotations": []
