@@ -8,6 +8,9 @@
 				"pipelineReference": {
 					"referenceName": "delete_files_morethan_30days",
 					"type": "PipelineReference"
+				},
+				"parameters": {
+					"p_container": "testing"
 				}
 			}
 		],
