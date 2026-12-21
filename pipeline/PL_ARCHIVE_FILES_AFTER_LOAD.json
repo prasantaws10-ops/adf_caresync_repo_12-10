@@ -88,7 +88,7 @@
 					"sink": {
 						"type": "DelimitedTextSink",
 						"storeSettings": {
-							"type": "AzureBlobStorageWriteSettings"
+							"type": "AzureBlobFSWriteSettings"
 						},
 						"formatSettings": {
 							"type": "DelimitedTextWriteSettings",
@@ -111,12 +111,9 @@
 						"referenceName": "DS_AFTERLOADARCHIVEFILES",
 						"type": "DatasetReference",
 						"parameters": {
-							"container": {
-								"value": "@pipeline().parameters.container",
-								"type": "Expression"
-							},
+							"container": "azure-realtime",
 							"filename": {
-								"value": "@activity('Copy data1').output.filename",
+								"value": "@pipeline().parameters.filename",
 								"type": "Expression"
 							}
 						}
@@ -124,15 +121,8 @@
 				],
 				"outputs": [
 					{
-						"referenceName": "realtime_scenarios",
-						"type": "DatasetReference",
-						"parameters": {
-							"container": "testing",
-							"filename": {
-								"value": "@activity('Copy data1').output.filename",
-								"type": "Expression"
-							}
-						}
+						"referenceName": "DS_Archivalafterload_21_12",
+						"type": "DatasetReference"
 					}
 				]
 			},
