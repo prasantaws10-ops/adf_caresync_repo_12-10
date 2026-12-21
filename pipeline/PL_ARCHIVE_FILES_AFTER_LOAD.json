@@ -1,5 +1,5 @@
 {
-	"name": "ARCHIVE_FILES_AFTER_LOAD",
+	"name": "PL_ARCHIVE_FILES_AFTER_LOAD",
 	"properties": {
 		"activities": [
 			{
@@ -31,11 +31,23 @@
 				"inputs": [
 					{
 						"referenceName": "DS_AFTERLOADARCHIVEFILES",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"container": {
+								"value": "@pipeline().parameters.container",
+								"type": "Expression"
+							}
+						}
 					}
 				]
 			}
 		],
+		"parameters": {
+			"container": {
+				"type": "string",
+				"defaultValue": "testing"
+			}
+		},
 		"annotations": []
 	}
 }
