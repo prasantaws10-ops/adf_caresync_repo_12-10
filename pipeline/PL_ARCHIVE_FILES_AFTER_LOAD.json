@@ -163,16 +163,6 @@
 				}
 			}
 		],
-		"parameters": {
-			"container": {
-				"type": "string",
-				"defaultValue": "azure-realtime"
-			},
-			"filename": {
-				"type": "string",
-				"defaultValue": "employee_info.csv"
-			}
-		},
 		"annotations": []
 	}
 }
