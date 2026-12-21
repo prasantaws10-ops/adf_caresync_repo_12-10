@@ -102,7 +102,7 @@
 		"parameters": {
 			"container": {
 				"type": "string",
-				"defaultValue": "test"
+				"defaultValue": "testing"
 			}
 		},
 		"annotations": []
