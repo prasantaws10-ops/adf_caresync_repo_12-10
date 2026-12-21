@@ -1,0 +1,12 @@
+{
+	"name": "DS_TARGET_FILE_LOAD_21_12",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_AzureSqlDatabase_28_11",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": []
+	}
+}
