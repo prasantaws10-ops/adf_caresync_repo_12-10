@@ -72,10 +72,7 @@
 									"referenceName": "DS_DELETEMORETHAN1MBFILE_2",
 									"type": "DatasetReference",
 									"parameters": {
-										"container": {
-											"value": "@item().container",
-											"type": "Expression"
-										},
+										"container": "testing",
 										"filename": {
 											"value": "@item().name",
 											"type": "Expression"
