@@ -22,7 +22,8 @@
 							"container": {
 								"value": "@pipeline().parameters.p_container",
 								"type": "Expression"
-							}
+							},
+							"filename": "@string('')"
 						}
 					},
 					"fieldList": [
@@ -75,6 +76,10 @@
 									"parameters": {
 										"container": {
 											"value": "@pipeline().parameters.p_container",
+											"type": "Expression"
+										},
+										"filename": {
+											"value": "@item().name",
 											"type": "Expression"
 										}
 									}
