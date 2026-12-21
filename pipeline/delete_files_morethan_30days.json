@@ -22,7 +22,9 @@
 							"container": {
 								"value": "@pipeline().parameters.p_container",
 								"type": "Expression"
-							}
+							},
+							"folder": "@string('')",
+							"filename": "@string('')"
 						}
 					},
 					"fieldList": [
