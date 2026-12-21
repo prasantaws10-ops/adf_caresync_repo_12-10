@@ -106,7 +106,7 @@
 							"userProperties": [],
 							"typeProperties": {
 								"expression": {
-									"value": "@greater(activity('Get Metadata2').output.size, 250)\r\n\r\n",
+									"value": "@greater(activity('Get Metadata2').output.size, mul(100,1000))\n\n",
 									"type": "Expression"
 								},
 								"ifTrueActivities": [
