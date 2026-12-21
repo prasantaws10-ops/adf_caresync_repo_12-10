@@ -46,10 +46,7 @@
 						"referenceName": "DS_AFTERLOADARCHIVEFILES",
 						"type": "DatasetReference",
 						"parameters": {
-							"container": {
-								"value": "@pipeline().parameters.container",
-								"type": "Expression"
-							},
+							"container": "azure-realtime",
 							"filename": {
 								"value": "@pipeline().parameters.filename",
 								"type": "Expression"
