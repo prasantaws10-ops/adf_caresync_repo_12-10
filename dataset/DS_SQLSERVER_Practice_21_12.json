@@ -1,0 +1,33 @@
+{
+	"name": "DS_SQLSERVER_Practice_21_12",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_AzureSqlDatabase_28_11",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "EmpName",
+				"type": "varchar"
+			},
+			{
+				"name": "EmpAdd",
+				"type": "varchar"
+			},
+			{
+				"name": "DeptName",
+				"type": "varchar"
+			},
+			{
+				"name": "Gender",
+				"type": "char"
+			}
+		],
+		"typeProperties": {
+			"schema": "azure_practice_schema",
+			"table": "Employee_Info"
+		}
+	}
+}
