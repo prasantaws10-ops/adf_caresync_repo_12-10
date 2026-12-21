@@ -1,0 +1,21 @@
+{
+	"name": "DS_REMOVE_MORETHAN1MB_FILE",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_realtime_scenarios",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	}
+}
