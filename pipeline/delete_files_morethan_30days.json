@@ -17,7 +17,13 @@
 				"typeProperties": {
 					"dataset": {
 						"referenceName": "realtime_scenarios",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"container": {
+								"value": "@pipeline().parameters.p_container",
+								"type": "Expression"
+							}
+						}
 					},
 					"fieldList": [
 						"childItems"
@@ -139,8 +145,7 @@
 		],
 		"parameters": {
 			"p_container": {
-				"type": "string",
-				"defaultValue": "testing"
+				"type": "string"
 			}
 		},
 		"annotations": []

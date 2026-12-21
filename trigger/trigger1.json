@@ -1,0 +1,24 @@
+{
+	"name": "trigger1",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Started",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "delete_files_morethan_30days",
+					"type": "PipelineReference"
+				}
+			}
+		],
+		"type": "BlobEventsTrigger",
+		"typeProperties": {
+			"blobPathBeginsWith": "/testing/blobs/",
+			"ignoreEmptyBlobs": true,
+			"scope": "/subscriptions/9cdc71d0-802f-4d3b-aa78-c86a1297a45a/resourceGroups/RG-CARESYNC/providers/Microsoft.Storage/storageAccounts/caresyncproject31",
+			"events": [
+				"Microsoft.Storage.BlobDeleted"
+			]
+		}
+	}
+}
