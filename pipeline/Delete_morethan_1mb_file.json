@@ -73,7 +73,7 @@
 									"type": "DatasetReference",
 									"parameters": {
 										"container": {
-											"value": "@item().name",
+											"value": "@item().container",
 											"type": "Expression"
 										},
 										"filename": {
