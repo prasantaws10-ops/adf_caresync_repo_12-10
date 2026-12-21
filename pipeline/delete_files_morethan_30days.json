@@ -73,7 +73,18 @@
 							"typeProperties": {
 								"dataset": {
 									"referenceName": "realtime_scenarios",
-									"type": "DatasetReference"
+									"type": "DatasetReference",
+									"parameters": {
+										"container": {
+											"value": "@pipeline().parameters.p_container",
+											"type": "Expression"
+										},
+										"folder": "@string('')",
+										"filename": {
+											"value": "@item().name",
+											"type": "Expression"
+										}
+									}
 								},
 								"fieldList": [
 									"itemName",
