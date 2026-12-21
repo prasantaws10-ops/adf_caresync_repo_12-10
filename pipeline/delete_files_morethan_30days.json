@@ -17,18 +17,7 @@
 				"typeProperties": {
 					"dataset": {
 						"referenceName": "realtime_scenarios",
-						"type": "DatasetReference",
-						"parameters": {
-							"container": "testing",
-							"folder": {
-								"value": "@string('')",
-								"type": "Expression"
-							},
-							"filename": {
-								"value": "@string('')",
-								"type": "Expression"
-							}
-						}
+						"type": "DatasetReference"
 					},
 					"fieldList": [
 						"childItems"
@@ -76,15 +65,7 @@
 							"typeProperties": {
 								"dataset": {
 									"referenceName": "realtime_scenarios",
-									"type": "DatasetReference",
-									"parameters": {
-										"container": "@string('')",
-										"folder": "@string('')",
-										"filename": {
-											"value": "@item().name",
-											"type": "Expression"
-										}
-									}
+									"type": "DatasetReference"
 								},
 								"fieldList": [
 									"itemName",
@@ -156,6 +137,12 @@
 				}
 			}
 		],
+		"parameters": {
+			"p_container": {
+				"type": "string",
+				"defaultValue": "testing"
+			}
+		},
 		"annotations": []
 	}
 }
