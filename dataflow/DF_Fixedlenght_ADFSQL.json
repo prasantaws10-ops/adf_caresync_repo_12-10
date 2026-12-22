@@ -41,7 +41,6 @@
 				"          Dob = substring({Id   Name           Dob                   Salary    }, 16, 24),",
 				"          {Salary    } = substring({Id   Name           Dob                   Salary    }, 42, 6)) ~> derivedColumn1",
 				"derivedColumn1 select(mapColumn(",
-				"          {Id   Name           Dob                   Salary    },",
 				"          Id,",
 				"          Name,",
 				"          Dob,",
