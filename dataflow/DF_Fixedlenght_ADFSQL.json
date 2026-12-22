@@ -12,10 +12,21 @@
 					"name": "source1"
 				}
 			],
-			"sinks": [],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DS_5_FIXEDLENTH_SQLSERVER_SINK",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
 			"transformations": [
 				{
 					"name": "derivedColumn1"
+				},
+				{
+					"name": "select1"
 				}
 			],
 			"scriptLines": [
@@ -27,8 +38,39 @@
 				"     ignoreNoFilesFound: false) ~> source1",
 				"source1 derive(Id = substring({Id   Name           Dob                   Salary    }, 1, 5),",
 				"          Name = substring({Id   Name           Dob                   Salary    }, 6, 15),",
-				"          Dob = substring({Id   Name           Dob                   Salary    }, 16, 22),",
-				"          {Salary    } = substring({Id   Name           Dob                   Salary    }, 23, 10)) ~> derivedColumn1"
+				"          Dob = substring({Id   Name           Dob                   Salary    }, 16, 24),",
+				"          {Salary    } = substring({Id   Name           Dob                   Salary    }, 42, 6)) ~> derivedColumn1",
+				"derivedColumn1 select(mapColumn(",
+				"          {Id   Name           Dob                   Salary    },",
+				"          Id,",
+				"          Name,",
+				"          Dob,",
+				"          {Salary    }",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> select1",
+				"select1 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          EmpId as integer,",
+				"          EmpName as string,",
+				"          DOB as date,",
+				"          SALARY as decimal(10,2)",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          EmpId = Id,",
+				"          EmpName = Name,",
+				"          DOB = Dob,",
+				"          SALARY = {Salary    }",
+				"     )) ~> sink1"
 			]
 		}
 	}
