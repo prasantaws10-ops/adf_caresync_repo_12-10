@@ -1,0 +1,28 @@
+{
+	"name": "DS_5_FIXEDLENGHT_ADFSQL",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_AzureDataLakeStorage28_11",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "employee.txt",
+				"fileSystem": "azure-realtime"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "Id   Name           Dob                   Salary    ",
+				"type": "String"
+			}
+		]
+	}
+}
