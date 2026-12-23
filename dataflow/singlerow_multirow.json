@@ -6,7 +6,7 @@
 			"sources": [
 				{
 					"dataset": {
-						"referenceName": "realtime_scenarios",
+						"referenceName": "DS_SINGLEROW_MULTIROW_SOURCE",
 						"type": "DatasetReference"
 					},
 					"name": "sourcesinglerow"
@@ -31,7 +31,7 @@
 			],
 			"scriptLines": [
 				"source(output(",
-				"          ItemId as short,",
+				"          ItemId as string,",
 				"          ItemName as string,",
 				"          VarnName as string",
 				"     ),",
