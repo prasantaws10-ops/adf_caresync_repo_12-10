@@ -379,7 +379,8 @@
 												"folder": {
 													"value": "@concat(\n    activity('read table details').output.firstRow.source_system,\n    '/',\n    activity('read table details').output.firstRow.source_table_name,\n    '/',\n    variables('start_time')\n)\n",
 													"type": "Expression"
-												}
+												},
+												"filename": "na"
 											}
 										}
 									]
