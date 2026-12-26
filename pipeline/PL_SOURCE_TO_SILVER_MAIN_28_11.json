@@ -73,7 +73,7 @@
 								"waitOnCompletion": true,
 								"parameters": {
 									"table_id": {
-										"value": "@activity('Read_source_metadata_table_list').output.firstrow.table_id",
+										"value": "@item().table_id",
 										"type": "Expression"
 									}
 								}
