@@ -435,7 +435,7 @@
 													"value": "@activity('read table details').output.firstRow.source_path",
 													"type": "Expression"
 												},
-												"container": "caresync_source"
+												"container": "caresync-source"
 											}
 										}
 									],
