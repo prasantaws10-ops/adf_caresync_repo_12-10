@@ -7,6 +7,10 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "adf-caresync-prasant"
 		},
+		"LS_realtime_scenarios_connectionString": {
+			"type": "secureString",
+			"metadata": "Secure string for 'connectionString' of 'LS_realtime_scenarios'"
+		},
 		"Caresync_AzureDatabricks_28_11_properties_typeProperties_existingClusterId": {
 			"type": "string",
 			"defaultValue": "1201-065050-g4ybz6vv"
@@ -75,6 +79,14 @@
 			"type": "string",
 			"defaultValue": "neondb_owner"
 		},
+		"trigger1_properties_delete_files_morethan_30days_parameters_p_container": {
+			"type": "string",
+			"defaultValue": "testing"
+		},
+		"trigger1_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/9cdc71d0-802f-4d3b-aa78-c86a1297a45a/resourceGroups/RG-CARESYNC/providers/Microsoft.Storage/storageAccounts/caresyncproject31"
+		},
 		"containerUri": {
 			"type": "string",
 			"metadata": "URI to storage account containing linked ARM templates"
@@ -102,6 +114,9 @@
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
 					},
+					"LS_realtime_scenarios_connectionString": {
+						"value": "[parameters('LS_realtime_scenarios_connectionString')]"
+					},
 					"LS_ADLS_CARESYNC_properties_typeProperties_url": {
 						"value": "[parameters('LS_ADLS_CARESYNC_properties_typeProperties_url')]"
 					},
@@ -116,6 +131,24 @@
 					},
 					"Caresync_AzureDatabricks_28_11_properties_typeProperties_existingClusterId": {
 						"value": "[parameters('Caresync_AzureDatabricks_28_11_properties_typeProperties_existingClusterId')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "adf-caresync-prasant_ArmTemplate_1",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_1.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
 					},
 					"LS_AzureSqlDatabase_properties_typeProperties_server": {
 						"value": "[parameters('LS_AzureSqlDatabase_properties_typeProperties_server')]"
@@ -155,26 +188,34 @@
 					}
 				}
 			},
-			"dependsOn": []
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'adf-caresync-prasant_ArmTemplate_0')]"
+			]
 		},
 		{
-			"name": "adf-caresync-prasant_ArmTemplate_1",
+			"name": "adf-caresync-prasant_ArmTemplate_2",
 			"type": "Microsoft.Resources/deployments",
 			"apiVersion": "2024-03-01",
 			"properties": {
 				"mode": "incremental",
 				"templateLink": {
-					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_1.json', parameters('containerSasToken'))]",
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_2.json', parameters('containerSasToken'))]",
 					"contentVersion": "1.0.0.0"
 				},
 				"parameters": {
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
+					},
+					"trigger1_properties_delete_files_morethan_30days_parameters_p_container": {
+						"value": "[parameters('trigger1_properties_delete_files_morethan_30days_parameters_p_container')]"
+					},
+					"trigger1_properties_typeProperties_scope": {
+						"value": "[parameters('trigger1_properties_typeProperties_scope')]"
 					}
 				}
 			},
 			"dependsOn": [
-				"[resourceId('Microsoft.Resources/deployments', 'adf-caresync-prasant_ArmTemplate_0')]"
+				"[resourceId('Microsoft.Resources/deployments', 'adf-caresync-prasant_ArmTemplate_1')]"
 			]
 		}
 	]

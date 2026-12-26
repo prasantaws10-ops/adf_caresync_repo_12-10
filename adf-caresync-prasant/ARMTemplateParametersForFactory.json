@@ -5,6 +5,9 @@
 		"factoryName": {
 			"value": "adf-caresync-prasant"
 		},
+		"LS_realtime_scenarios_connectionString": {
+			"value": ""
+		},
 		"Caresync_AzureDatabricks_28_11_properties_typeProperties_existingClusterId": {
 			"value": "1201-065050-g4ybz6vv"
 		},
@@ -55,6 +58,12 @@
 		},
 		"LS_PostgreSql_28_11_properties_typeProperties_username": {
 			"value": "neondb_owner"
+		},
+		"trigger1_properties_delete_files_morethan_30days_parameters_p_container": {
+			"value": "testing"
+		},
+		"trigger1_properties_typeProperties_scope": {
+			"value": "/subscriptions/9cdc71d0-802f-4d3b-aa78-c86a1297a45a/resourceGroups/RG-CARESYNC/providers/Microsoft.Storage/storageAccounts/caresyncproject31"
 		}
 	}
 }
