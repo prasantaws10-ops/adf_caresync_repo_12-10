@@ -73,7 +73,7 @@
 								"waitOnCompletion": true,
 								"parameters": {
 									"table_id": {
-										"value": "@activity('Read_source_metadata_table_list').output.table_id",
+										"value": "@activity('Read_source_metadata_table_list').output.firstrow.table_id",
 										"type": "Expression"
 									}
 								}
@@ -156,6 +156,9 @@
 			"adf_run_id": {
 				"type": "string",
 				"defaultValue": "a7"
+			},
+			"table_id": {
+				"type": "int"
 			}
 		},
 		"variables": {
