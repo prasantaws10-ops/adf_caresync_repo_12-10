@@ -156,9 +156,6 @@
 			"adf_run_id": {
 				"type": "string",
 				"defaultValue": "a7"
-			},
-			"table_id": {
-				"type": "int"
 			}
 		},
 		"variables": {
