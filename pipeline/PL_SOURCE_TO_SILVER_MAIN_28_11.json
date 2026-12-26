@@ -48,6 +48,7 @@
 						"value": "@activity('Read_source_metadata_table_list').output.value",
 						"type": "Expression"
 					},
+					"isSequential": false,
 					"activities": [
 						{
 							"name": "Source-to-Bronze-to-Silver",
@@ -69,7 +70,13 @@
 									"referenceName": "PL_SOURCE_SILVER_INNER_28_11",
 									"type": "PipelineReference"
 								},
-								"waitOnCompletion": true
+								"waitOnCompletion": true,
+								"parameters": {
+									"table_id": {
+										"value": "@activity('Read_source_metadata_table_list').output.table_id",
+										"type": "Expression"
+									}
+								}
 							}
 						},
 						{
