@@ -71,7 +71,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "INSERT INTO ctrl.audit_log (adf_run_id, table_id, stage, status, start_time)\nVALUES ('@{pipeline().parameters.adf_run_id}', @{item().table_id},'SILVER_TO_GOLD', 'IN_PROGRESS', SYSUTCDATETIME());",
+											"value": "INSERT INTO ctrl.audit_log (adf_run_id, table_id, stage, status, start_time)\nVALUES ('@{pipeline().parameters.adf_run_id}', @{item().table_id},'SILVER_TO_GOLD', 'IN_PROGRESS', SYSUTCDATETIME())",
 											"type": "Expression"
 										}
 									}
@@ -136,7 +136,7 @@
 							"userProperties": [],
 							"typeProperties": {
 								"notebookPath": {
-									"value": "@/caresync-repo-28-11/caresync_adb_repo_28_11/GOLD/NB_@{item().gold_table_name}",
+									"value": "/caresync-repo-28-11/caresync_adb_repo_28_11/GOLD/NB_@{item().gold_table_name}",
 									"type": "Expression"
 								}
 							},
