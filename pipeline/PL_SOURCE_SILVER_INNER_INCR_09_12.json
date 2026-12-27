@@ -255,6 +255,9 @@
 				"type": "String"
 			}
 		},
+		"folder": {
+			"name": "REALTIME SCENARIOS"
+		},
 		"annotations": []
 	}
 }

@@ -27,6 +27,9 @@
 				}
 			}
 		],
+		"folder": {
+			"name": "REALTIME SCENARIOS"
+		},
 		"annotations": []
 	}
 }

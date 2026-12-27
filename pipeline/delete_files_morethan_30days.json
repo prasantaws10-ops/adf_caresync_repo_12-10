@@ -159,6 +159,9 @@
 				"type": "string"
 			}
 		},
+		"folder": {
+			"name": "REALTIME SCENARIOS"
+		},
 		"annotations": []
 	}
 }
