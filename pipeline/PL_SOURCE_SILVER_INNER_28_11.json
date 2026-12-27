@@ -460,7 +460,7 @@
 			}
 		],
 		"parameters": {
-			"table_iddddd": {
+			"table_id": {
 				"type": "int"
 			},
 			"adf_run_id": {
