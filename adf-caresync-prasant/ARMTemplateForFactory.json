@@ -663,7 +663,7 @@
 								{
 									"type": "Query",
 									"text": {
-										"value": "update ctrl.audit_log\nset status='SUCCESS', end_time=SYSUTCDATETIME(),\nrecords_written=@{activity('Bronze_to_Silver_28_11').output.runOutput}\nwhere adf_run_id ='@{pipeline().parameters.adf_run_id}' and  table_id=@{pipeline().parameters.table_id}",
+										"value": "update ctrl.audit_log\nset status = 'SUCCESS',\n    end_time = SYSUTCDATETIME(),\n    records_written = @{activity('Bronze_to_Silver_28_11').output.runOutput}\nwhere adf_run_id = '@{pipeline().parameters.adf_run_id}'\n  and table_id = @{pipeline().parameters.table_id};",
 										"type": "Expression"
 									}
 								}
@@ -934,7 +934,7 @@
 															"value": "@activity('read table details').output.firstRow.source_path",
 															"type": "Expression"
 														},
-														"container": "caresync_source"
+														"container": "caresync-source"
 													}
 												}
 											],
@@ -1437,6 +1437,10 @@
 											"table_id": {
 												"value": "@item().table_id",
 												"type": "Expression"
+											},
+											"adf_run_id": {
+												"value": "@item().adf_run_id",
+												"type": "Expression"
 											}
 										}
 									}
@@ -1520,7 +1524,7 @@
 					},
 					"adf_run_id": {
 						"type": "string",
-						"defaultValue": "a7"
+						"defaultValue": "a8"
 					}
 				},
 				"variables": {
@@ -2954,7 +2958,7 @@
 			"apiVersion": "2018-06-01",
 			"properties": {
 				"annotations": [],
-				"runtimeState": "Stopped",
+				"runtimeState": "Started",
 				"pipelines": [
 					{
 						"pipelineReference": {
