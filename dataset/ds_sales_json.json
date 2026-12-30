@@ -1,0 +1,17 @@
+{
+	"name": "ds_sales_json",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_realtime_scenarios",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation"
+			}
+		},
+		"schema": {}
+	}
+}
